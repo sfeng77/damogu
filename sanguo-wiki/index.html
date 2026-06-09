@@ -667,12 +667,12 @@ function selectNode(id){
 
 svg.on("click",()=>{closeWiki();g.selectAll("circle").attr("stroke","rgba(255,255,255,0.15)").attr("stroke-width",1)});
 
-// swipe-down to close wiki
+// swipe-down to close wiki (only when already scrolled to top)
 (function(){
   const wiki=document.getElementById("wiki");
-  let sy=0;
-  wiki.addEventListener("touchstart",e=>{sy=e.touches[0].clientY},{passive:true});
-  wiki.addEventListener("touchend",e=>{if(e.changedTouches[0].clientY-sy>60)closeWiki();},{passive:true});
+  let sy=0,atTop=false;
+  wiki.addEventListener("touchstart",e=>{sy=e.touches[0].clientY;atTop=wiki.scrollTop===0;},{passive:true});
+  wiki.addEventListener("touchend",e=>{if(atTop&&e.changedTouches[0].clientY-sy>60)closeWiki();},{passive:true});
 })();
 // tap list item on mobile -> close sidebar
 document.getElementById("list-container").addEventListener("click",()=>{
