@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, render_template, request, url_for
+from flask import Flask, Response, abort, jsonify, render_template, request, url_for
 from markdown import markdown
 
 from test_execution_buttons import function1, function2
@@ -105,6 +105,19 @@ def execute_function():
     else:
         output = "Function not found"
     return jsonify({'output': output})
+
+TESLA_CALLBACK_HTML = '<!doctype html>\n<meta charset="utf-8">\n<title>Tesla OAuth callback</title>\n<!-- Static page: shows the ?code= value locally in the browser only.\n     It sends nothing anywhere. Used only if the local/Worker fallback\n     OAuth flow is chosen; Muse\'s own connector flow uses Muse\'s redirect. -->\n<h1>Tesla authorization code</h1>\n<p>Copy this code into the local setup script prompt. Do not paste it into chat.</p>\n<pre id="code">(no code in URL)</pre>\n<script>\n  const q = new URLSearchParams(location.search);\n  if (q.get(\'code\')) document.getElementById(\'code\').textContent = q.get(\'code\');\n  if (q.get(\'error\')) document.getElementById(\'code\').textContent = \'error: \' + q.get(\'error\');\n</script>\n'
+
+@app.route('/.well-known/appspecific/com.tesla.3p.public-key.pem')
+def tesla_public_key():
+    path = Path(app.root_path) / "tesla_public_key.pem"
+    if not path.exists():
+        abort(404)
+    return Response(path.read_text(encoding="utf-8"), mimetype="text/plain")
+
+@app.route('/auth/callback.html')
+def tesla_auth_callback():
+    return Response(TESLA_CALLBACK_HTML, mimetype="text/html")
 
 if __name__ == '__main__':
     app.run(debug=True)
