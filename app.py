@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from flask import Flask, Response, abort, jsonify, render_template, request, url_for
+from flask import Flask, Response, abort, jsonify, redirect, render_template, request, url_for
 from markdown import markdown
 
 from test_execution_buttons import function1, function2
@@ -118,6 +118,12 @@ def tesla_public_key():
 @app.route('/auth/callback.html')
 def tesla_auth_callback():
     return Response(TESLA_CALLBACK_HTML, mimetype="text/html")
+
+@app.route('/power')
+@app.route('/outage')
+def power_map():
+    return redirect('https://muse.ai/s/da-xi-ya-tu-gong-dian-wen-e6c5706a-bxp6xlgef3xyxr7/j3e-3NNCUbTAwu6os1QgK5oF54MPF43MYecDmsPF8Uo', code=302)
+
 
 if __name__ == '__main__':
     app.run(debug=True)
