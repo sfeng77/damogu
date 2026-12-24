@@ -4,6 +4,8 @@ Spotify 今年上线了歌词翻译，但我放 LE SSERAFIM 的 Creatures 时点
 
 于是我让我的 AI 助手写了个 Tampermonkey 脚本：在 Spotify 网页版打开歌词，每行下面自动多一行中文翻译，韩文、英文歌词都行。
 
+![Need Your Company 歌词中文翻译效果](/static/spotify-lyrics-example.png)
+
 ## 安装
 
 1. 浏览器装 Tampermonkey 扩展（Edge / Chrome 都有）
